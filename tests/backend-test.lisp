@@ -1,8 +1,8 @@
 (in-package #:sysinfo-backend-linux/tests)
 
-;;; Pure parsing: runs on every OS.
+;;; Pure parsing. The helpers live in Linux-only files, so Linux only.
 
-(deftest mount-field-escapes
+(deftest-linux mount-field-escapes
   (ok (equal "/mnt/my disk" (sysinfo-backend-linux::%unescape-mount-field "/mnt/my\\040disk")))
   (ok (equal "a\\b" (sysinfo-backend-linux::%unescape-mount-field "a\\134b")))
   (ok (equal "plain" (sysinfo-backend-linux::%unescape-mount-field "plain"))))
@@ -10,7 +10,7 @@
 (defun octets (string)
   (map '(vector (unsigned-byte 8)) #'char-code string))
 
-(deftest cmdline-parsing
+(deftest-linux cmdline-parsing
   (let ((nul (string (code-char 0))))
     (ok (equal '("ls" "-l") (sysinfo-backend-linux::%cmdline-list
                              (octets (concatenate 'string "ls" nul "-l" nul)))))
@@ -19,7 +19,7 @@
         "rewritten argv without NULs splits on spaces")
     (ok (null (sysinfo-backend-linux::%cmdline-list (octets ""))) "kernel thread")))
 
-(deftest stat-parsing
+(deftest-linux stat-parsing
   (multiple-value-bind (comm fields)
       (sysinfo-backend-linux::%parse-stat (octets "42 (a (b) c) S 1 42 42 0 -1"))
     (ok (equal "a (b) c" comm))

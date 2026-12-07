@@ -1,10 +1,10 @@
 (defsystem "sysinfo-backend-linux"
-  :version "0.1.0"
+  :version "0.1.1"
   :description "Linux backend for sysinfo-protocol (procfs, sysfs, statvfs)"
   :author "egao1980"
   :license "MIT"
   ;; libc only: already in the process, nothing to load or ship.
-  :depends-on ((:version "sysinfo-protocol" "0.1.1") "cffi" "babel")
+  :depends-on ((:version "sysinfo-protocol" "0.1.2") "cffi" "babel")
   :serial t
   :pathname "src"
   :components ((:file "package")

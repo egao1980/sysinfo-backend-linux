@@ -4,7 +4,11 @@
 
 (deftest linux-psutil-parity
   (cond ((not (linux-p)) (skip "Linux only"))
-        ((not (parity:psutil-available-p)) (skip "uv / psutil not available"))
+        ((not (parity:psutil-available-p))
+         ;; CI installs uv (test.yml): a skip there would hide a broken setup.
+         (if (uiop:getenv "CI")
+             (fail "uv / psutil not available in CI")
+             (skip "uv / psutil not available")))
         (t (multiple-value-bind (failures passed skipped)
                (parity:run-psutil-parity :backend (backend))
              (ok (null failures) (report failures))

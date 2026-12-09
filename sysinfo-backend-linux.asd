@@ -1,7 +1,7 @@
 (defsystem "sysinfo-backend-linux"
   :version "0.1.1"
   :description "Linux backend for sysinfo-protocol (procfs, sysfs, statvfs)"
-  :author "egao1980"
+  :author "Nikolai Matiushev"
   :license "MIT"
   ;; libc only: already in the process, nothing to load or ship.
   :depends-on ((:version "sysinfo-protocol" "0.1.2") "cffi" "babel")

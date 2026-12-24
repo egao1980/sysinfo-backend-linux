@@ -20,7 +20,8 @@
   :in-order-to ((test-op (test-op "sysinfo-backend-linux/tests"))))
 
 (defsystem "sysinfo-backend-linux/tests"
-  :depends-on ("sysinfo-backend-linux" "sysinfo-protocol/suite" "sysinfo-protocol/parity" "rove")
+  :depends-on ("sysinfo-backend-linux" "sysinfo-protocol/suite" "sysinfo-protocol/parity"
+               (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "package")
